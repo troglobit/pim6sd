@@ -542,6 +542,8 @@ slash		\/
 <S_CNF>cand_rp { DP("begin cand_rp"); BEGIN S_CANDRP; return(CANDRP); }
 <S_CANDRP>priority { YYD_ECHO; return(PRIORITY); }
 <S_CANDRP>time { YYD_ECHO; return(TIME); }
+	/* listed before {ifname}, which also matches a plain number */
+<S_CANDRP>{number} { YYD_ECHO; yylval.fl = atof(yytext); return(NUMBER); }
 <S_CANDRP>{ifname} {
 	YYD_ECHO;
 	yylval.val.l = strlen(yytext);
@@ -557,6 +559,7 @@ slash		\/
 <S_CANDBSR>priority { YYD_ECHO; return(PRIORITY); }
 <S_CANDBSR>masklen { YYD_ECHO; return(MASKLEN); }
 <S_CANDBSR>time { YYD_ECHO; return(TIME); }
+<S_CANDBSR>{number} { YYD_ECHO; yylval.fl = atof(yytext); return(NUMBER); }
 <S_CANDBSR>{ifname} {
 	YYD_ECHO;
 	yylval.val.l = strlen(yytext);
